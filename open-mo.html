@@ -128,22 +128,6 @@
             line-height: 1.5;
         }
 
-        .continue-link {
-            display: none;
-            margin-top: 20px;
-            padding: 13px;
-            border-radius: 10px;
-            background: #1e40af;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .continue-link:hover {
-            background: #2563eb;
-        }
-
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -165,9 +149,15 @@
         }
 
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-5px);
+            }
+            75% {
+                transform: translateX(5px);
+            }
         }
 
         .shake {
@@ -194,23 +184,17 @@
             <input
                 type="text"
                 id="nameInput"
-                placeholder="Enter your name..."
+                placeholder="Enter the nickname I have given to you..."
                 autocomplete="off"
                 required
             >
 
-            <button type="submit">Continue</button>
+            <button type="submit" id="continueButton">
+                Continue
+            </button>
         </form>
 
         <p id="message" aria-live="polite"></p>
-
-        <a
-            href="para-sayo.html"
-            id="continueLink"
-            class="continue-link"
-        >
-            Open your letter ♥
-        </a>
 
         <p class="note">
             A little something made especially for someone.
@@ -224,22 +208,22 @@
         const nameForm = document.getElementById("nameForm");
         const nameInput = document.getElementById("nameInput");
         const message = document.getElementById("message");
-        const continueLink = document.getElementById("continueLink");
+        const continueButton = document.getElementById("continueButton");
         const mainContainer = document.getElementById("mainContainer");
 
-        // Names allowed to access the next page
+        // Allowed names
         const allowedNames = ["carla", "sebo"];
+
+        // Destination after successful verification
+        const destinationURL = "https://yashiro8899.github.io/hi/";
 
         nameForm.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            // Remove spaces and ignore uppercase/lowercase differences
             const enteredName = nameInput.value.trim().toLowerCase();
 
-            // Reset previous messages
             message.textContent = "";
             message.className = "";
-            continueLink.style.display = "none";
 
             if (enteredName === "") {
                 message.textContent = "Please enter your name first.";
@@ -251,11 +235,13 @@
                 message.textContent = "Welcome. This little letter is for you. ♥";
                 message.className = "success";
 
-                continueLink.style.display = "inline-block";
+                continueButton.textContent = "Opening your letter...";
+                continueButton.disabled = true;
                 nameInput.disabled = true;
-                nameForm.querySelector("button").disabled = true;
-                nameForm.querySelector("button").style.opacity = "0.6";
-                nameForm.querySelector("button").style.cursor = "not-allowed";
+
+                // Redirect after successful verification
+                window.location.href = destinationURL;
+
             } else {
                 message.textContent = "Hmm... I don't think this page is meant for you.";
                 message.className = "error";
